@@ -1,4 +1,4 @@
-// filterManager.js
+// filterManager.js - Управление фильтрами таблицы
 
 const COLUMN_KEYS = [
     'Компания',
@@ -11,6 +11,9 @@ const COLUMN_KEYS = [
 
 let activeFilters = {};
 
+/**
+ * Инициализирует обработчики кликов по заголовкам таблицы
+ */
 function initFilterHandlers() {
     const thElements = document.querySelectorAll('#dataTable th[data-column]');
     thElements.forEach(th => {
@@ -42,6 +45,10 @@ function initFilterHandlers() {
     });
 }
 
+/**
+ * Открывает модальное окно фильтра для выбранного столбца
+ * @param {string} columnIndex - индекс столбца
+ */
 function openFilterModal(columnIndex) {
     const modal = document.getElementById('filterModal');
     const modalTitle = document.getElementById('filterModalTitle');
@@ -77,6 +84,7 @@ function openFilterModal(columnIndex) {
     });
 }
 
+// Применение фильтра
 document.getElementById('applyFilter')?.addEventListener('click', () => {
     const modal = document.getElementById('filterModal');
     const columnIndex = Array.from(document.querySelectorAll('#dataTable th[data-column]'))
@@ -95,6 +103,9 @@ document.getElementById('applyFilter')?.addEventListener('click', () => {
     applyAllFilters();
 });
 
+/**
+ * Применяет все активные фильтры к данным
+ */
 function applyAllFilters() {
     let filteredData = tableData;
 
