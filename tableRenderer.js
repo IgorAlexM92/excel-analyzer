@@ -1,8 +1,5 @@
 // tableRenderer.js - Функции для отрисовки таблицы и итогов
 
-// Глобальная переменная (не объявлять здесь, если уже в main.js)
-// let tableData = []; // ❌ УБЕРИТЕ эту строку, если она есть
-
 /**
  * Отображает данные в таблице и добавляет итоговую строку
  * @param {Array} data - Данные для отображения
@@ -160,21 +157,6 @@ function renderTable(data) {
  * @param {Object} row - Текущая строка
  * @param {number} index - Индекс строки в tableData
  */
-/**
- * Открывает модальное окно для редактирования строки
- * @param {Object} row - Текущая строка
- * @param {number} index - Индекс строки в tableData
- */
-/**
- * Открывает модальное окно для редактирования строки
- * @param {Object} row - Текущая строка
- * @param {number} index - Индекс строки в tableData
- */
-e/**
- * Открывает модальное окно для редактирования строки
- * @param {Object} row - Текущая строка
- * @param {number} index - Индекс строки в tableData
- */
 function openEditModal(row, index) {
     // Заполняем поля
     document.getElementById('inputCompany').value = row['Компания'] || '';
@@ -229,18 +211,17 @@ function openEditModal(row, index) {
             saveDataToDB(tableData);
         }
 
-        // ✅ Гарантированно закрываем модальное окно
+        // Закрываем модальное окно
         addRowModal.hide();
 
-        // Дополнительно: убедимся, что backdrop удаляется
+        // Убираем backdrop вручную (на всякий случай)
         const backdrop = document.querySelector('.modal-backdrop');
-        if (backdrop) {
-            backdrop.remove();
-        }
+        if (backdrop) backdrop.remove();
         document.body.classList.remove('modal-open');
         modalElement.style.display = 'none';
     };
 }
+
 /**
  * Обновляет списки подсказок для полей "Компания" и "ПО"
  */
@@ -269,13 +250,13 @@ function updateAutocompleteLists() {
     });
 
     // Добавляем в datalist
-    Array.from(companies).forEach(value => {
+    Array.from(companies).sort((a, b) => a.localeCompare(b, 'ru')).forEach(value => {
         const option = document.createElement('option');
         option.value = value;
         companyList.appendChild(option);
     });
 
-    Array.from(software).forEach(value => {
+    Array.from(software).sort((a, b) => a.localeCompare(b, 'ru')).forEach(value => {
         const option = document.createElement('option');
         option.value = value;
         softwareList.appendChild(option);
