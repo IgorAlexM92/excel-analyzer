@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список данных производственных линий</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- Компактный заголовок -->
+    <div class="header bg-primary text-white text-center py-2">
+        <div class="container">
+            <h1 class="h4 mb-1 fw-bold">Список производственных линий</h1>
+            <p class="small mb-0">Загрузите Excel для анализа</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Аккордеон: Требования к файлу -->
+        <div class="accordion mb-3" id="instructionsAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="instructionsHeading">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#instructionsCollapse" aria-expanded="false" aria-controls="instructionsCollapse">
+                        <strong>Требования к файлу</strong>
+                    </button>
+                </h2>
+                <div id="instructionsCollapse" class="accordion-collapse collapse" aria-labelledby="instructionsHeading" data-bs-parent="#instructionsAccordion">
+                    <div class="accordion-body p-3">
+                        <ul class="mb-0">
+                            <li><strong>Столбец A:</strong> "Компания" — название компании (может быть объединено)</li>
+                            <li><strong>Столбец B:</strong> "Линия" — название линии</li>
+                            <li><strong>Столбец C:</strong> "Сериализация" — наличие (+/-)</li>
+                            <li><strong>Столбец D:</strong> "Агрегация" — наличие (+/-)</li>
+                            <li><strong>Столбец E:</strong> "Паллетирование" — наличие (+/-)</li>
+                            <li><strong>Столбец F:</strong> "ПО" — используемое ПО</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Таблица и панель управления -->
+        <div class="table-container d-none" id="tableSection">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4>Данные из файла</h4>
+                <div class="d-flex align-items-center">
+                    <span class="me-2">Найдено записей:</span>
+                    <span class="badge bg-primary" id="rowCount">0</span>
+
+                    <!-- КНОПКА: Загрузить Excel -->
+                    <button id="reloadFileBtn" class="btn btn-outline-primary btn-sm ms-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-upload" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+                            <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708z"/>
+                        </svg>
+                        Загрузить Excel
+                    </button>
+
+                    <!-- КНОПКА: Сбросить фильтры -->
+                    <button class="btn btn-outline-secondary btn-sm ms-3" id="resetFilters">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                        </svg>
+                        Сбросить
+                    </button>
+
+                    <!-- КНОПКА: Добавить строку -->
+                    <button id="addRowBtn" class="btn btn-success btn-sm ms-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                        </svg>
+                        Добавить
+                    </button>
+
+                    <!-- КНОПКА: Экспорт в Excel -->
+                    <button id="exportToExcel" class="btn btn-info btn-sm ms-3 text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+                        </svg>
+                        Экспорт
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th data-column="0">Компания <span class="filter-indicator">🔍</span></th>
+                            <th data-column="1">Линия <span class="filter-indicator">🔍</span></th>
+                            <th data-column="2">Сериализация <span class="filter-indicator">🔍</span></th>
+                            <th data-column="3">Агрегация <span class="filter-indicator">🔍</span></th>
+                            <th data-column="4">Паллетирование <span class="filter-indicator">🔍</span></th>
+                            <th data-column="5">ПО <span class="filter-indicator">🔍</span></th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Данные будут добавлены через JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрытый input для выбора файла -->
+    <input type="file" id="fileInput" class="d-none" accept=".xlsx, .xls">
+
+    <!-- Модальное окно для фильтров -->
+    <div class="modal fade" id="filterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="filterModalTitle">Фильтр</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" class="form-control mb-2" id="filterSearch" placeholder="Поиск...">
+                    <div id="filterOptions" style="max-height: 300px; overflow-y: auto;"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-primary" id="applyFilter">Применить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления/редактирования строки -->
+    <div class="modal fade" id="addRowModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Добавить новую строку</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Компания</label>
+                        <input type="text" class="form-control" id="inputCompany" list="companyList" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Линия</label>
+                        <input type="text" class="form-control" id="inputLine" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Сериализация</label>
+                        <select class="form-select" id="inputSerialization">
+                            <option value="">—</option>
+                            <option value="+">Есть (+)</option>
+                            <option value="-">Нет (-)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Агрегация</label>
+                        <select class="form-select" id="inputAggregation">
+                            <option value="">—</option>
+                            <option value="+">Есть (+)</option>
+                            <option value="-">Нет (-)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Паллетирование</label>
+                        <select class="form-select" id="inputPalletization">
+                            <option value="">—</option>
+                            <option value="+">Есть (+)</option>
+                            <option value="-">Нет (-)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ПО</label>
+                        <input type="text" class="form-control" id="inputSoftware" list="softwareList">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="saveNewRow">Добавить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Datalists для автозаполнения -->
+    <datalist id="companyList"></datalist>
+    <datalist id="softwareList"></datalist>
+
+    <!-- Подключаем скрипты -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="excelParser.js"></script>
+    <script src="tableRenderer.js"></script>
+    <script src="filterManager.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

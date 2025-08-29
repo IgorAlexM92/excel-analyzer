@@ -1,0 +1,203 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* Компактный заголовок */
+.header {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 0.75rem 0; /* уменьшено */
+    margin-bottom: 1rem;
+    border-radius: 0 0 10px 10px;
+}
+
+.header .h4 {
+    font-size: 1.1rem; /* компактный заголовок */
+    margin-bottom: 0.25rem;
+}
+
+.header p {
+    font-size: 0.85rem; /* мелкий текст */
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+.upload-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+.table-container {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+}
+.drop-area {
+    border: 2px dashed #6c757d;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+.drop-area:hover, .drop-area.dragover {
+    border-color: #2575fc;
+    background-color: #f0f7ff;
+}
+.feature-badge {
+    font-size: 0.85em;
+    padding: 0.35em 0.65em;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th {
+    background-color: #f1f5f9;
+    position: sticky;
+    top: 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+th:hover {
+    background-color: #e3e8f0;
+}
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+tr:hover {
+    background-color: #f5f5f5;
+}
+.filter-indicator {
+    font-size: 0.8em;
+    opacity: 0.6;
+}
+.instructions {
+    background-color: #e8f4fd;
+    border-left: 4px solid #2196F3;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+.filter-option {
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+}
+.filter-option:hover {
+    background-color: #f0f7ff;
+}
+.filter-option input {
+    margin-right: 8px;
+}
+.active-filter {
+    background-color: #e3f2fd;
+    position: relative;
+}
+.active-filter::after {
+    content: "✓";
+    position: absolute;
+    right: 12px;
+    color: #2196F3;
+    font-weight: bold;
+}
+.active-column {
+    background-color: #e3f2fd;
+}
+.total-row {
+    font-weight: bold;
+    background-color: #f1f5f9 !important;
+    border-top: 2px solid #dee2e6;
+}
+.total-row td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.total-row strong {
+    color: #1976d2;
+}
+.total-row small {
+    color: #666;
+    font-style: italic;
+}
+.total-row {
+    background-color: #f1f5f9 !important;
+    border-top: 2px solid #dee2e6;
+}
+
+.total-row td {
+    padding: 8px 12px;
+    text-align: center;
+    color: #1976d2;
+    font-weight: bold;
+}
+.table td {
+    vertical-align: middle;
+}
+
+.table .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+.drop-area {
+    border: 2px dashed #6c757d;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    padding: 0.75rem;
+    font-size: 0.9em;
+}
+
+.drop-area svg {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+}
+
+.drop-area h5 {
+    margin: 0.25rem 0;
+    font-size: 0.95em;
+}
+
+.drop-area p {
+    display: none; /* скрываем подсказку "Поддерживаются файлы..." */
+}
+
+.drop-area button {
+    margin-top: 0.25rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+}
+/* Компактный аккордеон */
+.accordion-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #f8f9fa;
+    color: #495057;
+}
+
+.accordion-body {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.accordion-body ul {
+    padding-left: 1rem;
+    margin-bottom: 0;
+}
+
+.accordion-body li {
+    margin-bottom: 0.25rem;
+}
